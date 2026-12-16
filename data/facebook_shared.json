@@ -83,7 +83,7 @@
   },
   "515057993": {
    "status": "shared",
-   "date": "2026-12-16 18:00",
+   "date": "2026-12-16 18:22",
    "groups": {
     "ulammale": {
      "status": "shared",
@@ -96,11 +96,13 @@
     },
     "881870945262655": {
      "status": "shared",
-     "date": "2026-12-16 17:57"
+     "date": "2026-12-16 17:57",
+     "facebook_url": "https://www.facebook.com/groups/881870945262655/posts/30137869969236031/"
     },
     "moviefansinisrael": {
      "status": "shared",
-     "date": "2026-12-16 17:57"
+     "date": "2026-12-16 17:57",
+     "facebook_url": "https://www.facebook.com/groups/moviefansinisrael/posts/3743445065803934/"
     },
     "havotveharavot": {
      "status": "shared",
@@ -114,11 +116,12 @@
     },
     "687651691348137": {
      "status": "shared",
-     "date": "2026-12-16 17:57"
+     "date": "2026-12-16 17:57",
+     "facebook_url": "https://www.facebook.com/groups/687651691348137/posts/30480702888282957/"
     },
     "FilmCollectors": {
-     "status": "pending",
-     "date": "2026-12-16 17:34"
+     "status": "declined",
+     "date": "2026-12-16 18:22"
     },
     "1769202870038034": {
      "status": "shared",
@@ -146,7 +149,7 @@
      "facebook_url": "https://www.facebook.com/groups/446535168874143/posts/3294931804034451/"
     },
     "684971004945350": {
-     "status": "shared",
+     "status": "removed",
      "date": "2026-12-16 17:57",
      "facebook_url": "https://www.facebook.com/groups/684971004945350/posts/29175791345436602/"
     },
