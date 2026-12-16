@@ -82,8 +82,81 @@
    "facebook_url": "https://www.facebook.com/groups/ulammale/posts/4567471513521142/"
   },
   "515057993": {
-   "status": "asked",
-   "date": "2026-12-16 17:05"
+   "status": "shared",
+   "date": "2026-12-16 18:00",
+   "groups": {
+    "ulammale": {
+     "status": "shared",
+     "date": "2026-12-16 17:09",
+     "facebook_url": "https://www.facebook.com/groups/ulammale/posts/4596346633966963/"
+    },
+    "wealllovecinema": {
+     "status": "pending",
+     "date": "2026-12-16 17:12"
+    },
+    "881870945262655": {
+     "status": "shared",
+     "date": "2026-12-16 17:57"
+    },
+    "moviefansinisrael": {
+     "status": "shared",
+     "date": "2026-12-16 17:57"
+    },
+    "havotveharavot": {
+     "status": "shared",
+     "date": "2026-12-16 17:24",
+     "facebook_url": "https://www.facebook.com/groups/havotveharavot/posts/1731460358497698/"
+    },
+    "203111433363590": {
+     "status": "shared",
+     "date": "2026-12-16 17:27",
+     "facebook_url": "https://www.facebook.com/groups/203111433363590/posts/3076959105978794/"
+    },
+    "687651691348137": {
+     "status": "shared",
+     "date": "2026-12-16 17:57"
+    },
+    "FilmCollectors": {
+     "status": "pending",
+     "date": "2026-12-16 17:34"
+    },
+    "1769202870038034": {
+     "status": "shared",
+     "date": "2026-12-16 17:38",
+     "facebook_url": "https://www.facebook.com/groups/1769202870038034/posts/4276966532594976/"
+    },
+    "1424253567862263": {
+     "status": "shared",
+     "date": "2026-12-16 17:42",
+     "facebook_url": "https://www.facebook.com/groups/1424253567862263/posts/4617449685209286/"
+    },
+    "854095417992523": {
+     "status": "shared",
+     "date": "2026-12-16 17:45",
+     "facebook_url": "https://www.facebook.com/groups/854095417992523/posts/29644931808482167/"
+    },
+    "481081335402474": {
+     "status": "shared",
+     "date": "2026-12-16 17:49",
+     "facebook_url": "https://www.facebook.com/groups/481081335402474/posts/3573736389470271/"
+    },
+    "446535168874143": {
+     "status": "shared",
+     "date": "2026-12-16 17:53",
+     "facebook_url": "https://www.facebook.com/groups/446535168874143/posts/3294931804034451/"
+    },
+    "684971004945350": {
+     "status": "shared",
+     "date": "2026-12-16 17:57",
+     "facebook_url": "https://www.facebook.com/groups/684971004945350/posts/29175791345436602/"
+    },
+    "ComicFansIsrael": {
+     "status": "shared",
+     "date": "2026-12-16 18:00",
+     "facebook_url": "https://www.facebook.com/groups/ComicFansIsrael/posts/4722250274674292/"
+    }
+   },
+   "facebook_url": "https://www.facebook.com/groups/ulammale/posts/4596346633966963/"
   }
  }
 }
