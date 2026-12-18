@@ -206,6 +206,67 @@ def thumb(p):
     return url
 
 
+SHARE_DIR = os.path.join(ROOT, 'static', 'og')
+SHARE_SIZE = (1200, 630)      # what Facebook shows as a large link-preview image
+_share_cache = {}
+
+
+def share_image(p):
+    """(address, width, height) of the image link previews (Facebook, WhatsApp) show for a post.
+    A tall or square featured image would be shown by Facebook only as a small thumbnail beside the
+    link, so those get a wide 1200x630 copy (the whole image on a blurred backdrop), made once and kept
+    in static/og. Wide images are used as they are."""
+    if not p.get('image'):
+        return None
+    pid = p['id']
+    if pid in _share_cache:
+        return _share_cache[pid]
+    src = image_file(p)
+    dims = None
+    if os.path.exists(src):
+        try:
+            from PIL import Image
+            with Image.open(src) as im:
+                dims = im.size
+        except Exception:  # noqa: BLE001
+            pass
+    url = media(p['image'])
+    url = url if url.startswith('http') else SITE_URL + p['image']
+    res = (url, dims[0], dims[1]) if dims else (url, None, None)
+    if dims and dims[0] / dims[1] < 1.3:
+        name = f'{pid}.jpg'
+        key = f'og/{name}'
+        dst = os.path.join(SHARE_DIR, name)
+        if os.path.exists(dst) and THUMB_SOURCES.get(key) not in (None, p['image']):
+            os.remove(dst)      # the post's image was changed since this copy was made
+        if not os.path.exists(dst):
+            try:
+                from PIL import Image, ImageOps, ImageFilter, ImageEnhance
+                os.makedirs(SHARE_DIR, exist_ok=True)
+                with Image.open(src) as im:
+                    im = im.convert('RGB')
+                    bg = ImageOps.fit(im, SHARE_SIZE, Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
+                    bg = ImageEnhance.Brightness(bg).enhance(0.5)
+                    fg = im.copy()
+                    fg.thumbnail(SHARE_SIZE, Image.LANCZOS)
+                    bg.paste(fg, ((SHARE_SIZE[0] - fg.width) // 2, (SHARE_SIZE[1] - fg.height) // 2))
+                    bg.save(dst, 'JPEG', quality=84, optimize=True, progressive=True)
+            except Exception as e:  # noqa: BLE001
+                print('share image failed', src, e, file=sys.stderr)
+        if os.path.exists(dst):
+            THUMB_SOURCES[key] = p['image']
+            res = (f'{SITE_URL}/og/{name}', *SHARE_SIZE)
+    _share_cache[pid] = res
+    return res
+
+
+def share_text(p, words=35):
+    """Plain-text opening of a post for meta descriptions and link previews."""
+    text = p.get('description') or p.get('excerpt') or strip_tags(p['teaser'] or p['rest'])
+    w = text.split()
+    return ' '.join(w[:words]) + ('…' if len(w) > words else '')
+
+
 def cat_chain(slug):
     chain = []
     while slug and slug in CATS and slug not in chain:
@@ -392,7 +453,7 @@ def comments_for(pid):
 # ------------------------------------------------------------------ render
 env = Environment(loader=FileSystemLoader(os.path.join(ROOT, 'templates')),
                   autoescape=select_autoescape(['html', 'xml']), trim_blocks=True, lstrip_blocks=True)
-env.globals.update(u=u, media=media, summary_text=summary_text, thumb=thumb, contain_image=contain_image, heb_date=heb_date, cat_url=cat_url, tag_url=tag_url,
+env.globals.update(u=u, media=media, summary_text=summary_text, thumb=thumb, share_image=share_image, share_text=share_text, contain_image=contain_image, heb_date=heb_date, cat_url=cat_url, tag_url=tag_url,
                    author_url=author_url, CATS=CATS, TAGS=TAGS, AUTHORS=AUTHORS, cfg=CFG, BASE=BASE,
                    SITE_URL=SITE_URL)
 env.filters['body'] = lambda h: Markup(fix_body(h))

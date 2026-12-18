@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import article %}
-{% set meta_description = post.description or post.excerpt %}
-{% set og_image = (SITE_URL ~ post.image) if post.image and not media(post.image).startswith('http') else (media(post.image) if post.image else None) %}
+{% set meta_description = share_text(post) %}
+{% set og = share_image(post) %}
+{% set og_image = og[0] if og else None %}
+{% set og_image_w = og[1] if og else None %}
+{% set og_image_h = og[2] if og else None %}
 {% block content %}
 {{ article(post, True, is_page) }}
 {% if not is_page %}
