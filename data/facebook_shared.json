@@ -166,8 +166,61 @@
    "date": "2026-12-18 12:39"
   },
   "900064": {
-   "status": "asked",
-   "date": "2026-12-18 12:39"
+   "status": "shared",
+   "date": "2026-12-18 15:05",
+   "groups": {
+    "wealllovecinema": {
+     "status": "pending",
+     "date": "2026-12-18 14:30"
+    },
+    "881870945262655": {
+     "status": "pending",
+     "date": "2026-12-18 14:34"
+    },
+    "moviefansinisrael": {
+     "status": "pending",
+     "date": "2026-12-18 14:38"
+    },
+    "havotveharavot": {
+     "status": "shared",
+     "date": "2026-12-18 14:41",
+     "facebook_url": "https://www.facebook.com/groups/havotveharavot/posts/1733528594957541/"
+    },
+    "203111433363590": {
+     "status": "shared",
+     "date": "2026-12-18 14:45",
+     "facebook_url": "https://www.facebook.com/groups/203111433363590/posts/3079270555747649/"
+    },
+    "687651691348137": {
+     "status": "pending",
+     "date": "2026-12-18 14:48"
+    },
+    "1769202870038034": {
+     "status": "shared",
+     "date": "2026-12-18 14:52",
+     "facebook_url": "https://www.facebook.com/groups/1769202870038034/posts/4279143299043966/"
+    },
+    "1424253567862263": {
+     "status": "shared",
+     "date": "2026-12-18 14:55",
+     "facebook_url": "https://www.facebook.com/groups/1424253567862263/posts/4619768711644050/"
+    },
+    "854095417992523": {
+     "status": "shared",
+     "date": "2026-12-18 14:59",
+     "facebook_url": "https://www.facebook.com/groups/854095417992523/posts/29668815172760497/"
+    },
+    "481081335402474": {
+     "status": "shared",
+     "date": "2026-12-18 15:02",
+     "facebook_url": "https://www.facebook.com/groups/481081335402474/posts/3576174829226427/"
+    },
+    "446535168874143": {
+     "status": "shared",
+     "date": "2026-12-18 15:05",
+     "facebook_url": "https://www.facebook.com/groups/446535168874143/posts/3297342793793352/"
+    }
+   }
   }
  }
 }
