@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -29,6 +30,33 @@ def site_code():
     gc = str(cfg.get('goatcounter') or '').strip().lower()
     m = re.search(r'([a-z0-9][a-z0-9-]*)\.goatcounter\.com', gc)
     return m.group(1) if m else (gc if re.fullmatch(r'[a-z0-9][a-z0-9-]{1,49}', gc) else '')
+
+
+RETRY_WAITS = (5, 20)   # seconds before the second and third try
+
+
+def fetch(req):
+    """Ask GoatCounter, trying again after a short wait when the answer may be passing.
+
+    GoatCounter answers 404 {"error":"not found"} to the first request made with a key that has not
+    been used for about a day, and the same request works a moment later. Since this job runs once a
+    day, that first request failed on most days. 429, 5xx answers and network errors get the same retry.
+    """
+    for attempt in range(len(RETRY_WAITS) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode('utf-8', 'replace')[:300]
+            passing = e.code in (404, 429) or e.code >= 500
+            problem = f'{e} {detail}'
+        except Exception as e:  # noqa: BLE001
+            passing, problem = True, str(e)
+        if not passing or attempt == len(RETRY_WAITS):
+            print(f'::error::GoatCounter request failed: {problem}')
+            sys.exit(1)
+        print(f'GoatCounter request failed ({problem.strip()}), trying again in {RETRY_WAITS[attempt]} seconds')
+        time.sleep(RETRY_WAITS[attempt])
 
 
 def main():
@@ -55,16 +83,7 @@ def main():
     q = f'start={start:%Y-%m-%dT%H:%M:%SZ}&end={end:%Y-%m-%dT%H:%M:%SZ}&limit=100'
     req = urllib.request.Request(f'https://{code}.goatcounter.com/api/v0/stats/hits?{q}', headers={
         'Authorization': f'Bearer {key}', 'Content-Type': 'application/json', 'User-Agent': 'multiversesite-top-posts'})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = json.load(r)
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode('utf-8', 'replace')[:300]
-        print(f'::error::GoatCounter request failed: {e} {detail}')
-        sys.exit(1)
-    except Exception as e:  # noqa: BLE001
-        print(f'::error::GoatCounter request failed: {e}')
-        sys.exit(1)
+    data = fetch(req)
 
     counts = {}
     for h in data.get('hits') or []:
