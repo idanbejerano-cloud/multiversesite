@@ -9,6 +9,32 @@
     return;
   }
 
+  // phones and narrow screens: the sidebar drops below everything, so the newsletter sign-up is moved
+  // into the page itself (at the end of the post, or after the third card on list pages) and back on wide screens
+  var nl = document.querySelector('.widget_newsletter');
+  if (nl && window.matchMedia) {
+    var home = document.createComment('newsletter');
+    nl.parentNode.insertBefore(home, nl);
+    var narrow = window.matchMedia('(max-width: 1007px)');
+    var place = function () {
+      if (narrow.matches) {
+        var body = document.querySelector('#content > article .entry-content');
+        var article = document.querySelector('#content > article');
+        var cards = document.querySelectorAll('#content .post-cards > .post-card');
+        if (body) body.appendChild(nl);
+        else if (cards.length) { var c = cards[Math.min(2, cards.length - 1)]; c.parentNode.insertBefore(nl, c.nextSibling); }
+        else if (article) article.parentNode.insertBefore(nl, article.nextSibling);
+        else return;
+        nl.classList.add('newsletter-inline');
+      } else {
+        home.parentNode.insertBefore(nl, home.nextSibling);
+        nl.classList.remove('newsletter-inline');
+      }
+    };
+    place();
+    if (narrow.addEventListener) narrow.addEventListener('change', place); else if (narrow.addListener) narrow.addListener(place);
+  }
+
   // header search toggle
   var toggle = document.querySelector('.search-toggle');
   var box = document.getElementById('search-container');

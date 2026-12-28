@@ -207,3 +207,10 @@ h1,h2:not(.site-description),h3,h4,h5,h6,th,.entry-title{font-family:"Lato",sans
 .comment-list .reply a { color: #044774; }
 .comment .comment-respond { margin: 0 0 24px; }
 .comments-area #respond { margin-top: 24px; }
+
+/* newsletter sign-up moved into the page on narrow screens (site.js) */
+.widget_newsletter.newsletter-inline { background: #eef4fc; border: 1px solid #9fc1ee; box-sizing: border-box; margin: 24px 0; max-width: none; padding: 16px; width: auto; }
+#content > .widget_newsletter.newsletter-inline { margin: 24px 10px; }
+.entry-content > .widget_newsletter.newsletter-inline { margin: 24px 0 0; }
+.widget_newsletter.newsletter-inline .widget-title { color: #113363; font-size: 18px; font-weight: 700; margin: 0 0 8px; text-transform: none; }
+@media screen and (min-width: 673px) { #content > .widget_newsletter.newsletter-inline { margin: 24px 30px; } }
