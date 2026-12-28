@@ -34,11 +34,11 @@ menu:
   - title: אודות
     link: /about/
 sidebar:
-  - type: top_posts
-    title: הרשומות והעמודים הנצפים ביותר
   - type: newsletter
     title: ניוזלטר מהמולטיוורס
     content: הירשמו וקבלו למייל כל פוסט חדש באתר.
+  - type: top_posts
+    title: הרשומות והעמודים הנצפים ביותר
   - type: facebook
     title: מולטיוורס בפייסבוק
   - type: rss
