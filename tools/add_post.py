@@ -15,6 +15,7 @@ post.json:
   "images": ["/path/to/img1.jpg", ...],  # local files, optional
   "categories": ["ביקורות-קולנוע"],      # optional, slugs from data/categories.yml
   "force": true,                         # optional: import even if older than after_id
+  "tags": ["מארוול", "ספיידר-מן"],       # optional: existing tag slugs from data/tags.json
   "group": "ComicFansIsrael"             # optional: key of a group in "source_groups" in
                                          # data/facebook.json; default = the main group (אולם ומלואו)
 }
@@ -257,8 +258,13 @@ def main(path):
               for y in (date.year,)):
         pid += 1
     url = f'/{date:%Y/%m/%d}/fb-{fb_id}/'
+    tags = []
+    for t in list(gcfg.get('tags') or cfg.get('tags') or []) + list(post.get('tags') or []):
+        t = str(t).strip()
+        if t and t not in tags:
+            tags.append(t)
     fm = {'id': pid, 'draft': False, 'title': title, 'date': date.strftime('%Y-%m-%d %H:%M:%S'), 'url': url, 'author': login,
-          'categories': cats, 'tags': cfg.get('tags') or []}
+          'categories': cats, 'tags': tags}
     if imgs:
         fm['image'] = f'/wp-content/uploads/{imgs[0][0]}'
     if flags:

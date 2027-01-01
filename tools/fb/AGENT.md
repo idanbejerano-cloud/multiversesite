@@ -46,6 +46,11 @@ entry's `authors` count (for "המקומיקס": Idan alone, not Gal).
    reviews, but still skip what isn't pop-culture writing of Idan's own, as in §2.2.
    `add_post.py` skips by itself a post whose opening is already on the site from another group (the same
    text posted in both groups comes to the site once).
+5. Tags (Idan asked that these posts carry comics tags): the group's `tags` (קומיקס) are added by
+   `add_post.py`. Also add to the JSON `"tags"`: up to 4 tags that already exist in `data/tags.json`
+   (use the key, e.g. `מארוול`, `dc`, `באטמן`, `ספיידר-מן`, `אקס-מן`, `קומיקס-ישראלי`, `מנגה`) for the publisher,
+   characters or series the post is actually about. Only tags that exist there and that the post itself
+   names; none is fine.
 
 ## 2. Each candidate
 1. Open `https://www.facebook.com/groups/ulammale/posts/<id>/` (for a §1b group: `/groups/<key>/posts/<id>/`)
