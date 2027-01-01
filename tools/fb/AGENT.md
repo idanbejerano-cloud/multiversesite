@@ -1,7 +1,8 @@
 # Facebook group → מולטיוורס: instructions for the scheduled agent
 
 Goal: copy new posts written by the authors listed in `data/facebook.json` in the Facebook group
-"אולם ומלואו" into the site, then publish; and offer posts written on the site for the group (§4).
+"אולם ומלואו", and Idan's own posts in the other groups under `source_groups` (now "המקומיקס", §1b),
+into the site, then publish; and offer posts written on the site for the group (§4).
 **On Facebook, only read — with one exception: posting a site post, with the text Idan approved in
 this conversation, in the groups he chose for it (§4). Never comment, react, share, accept, invite or
 change anything else there.**
@@ -28,8 +29,27 @@ change anything else there.**
    by hand, from the management app, or with Facebook's share button) run
    `python3 tools/fb/site_to_group.py mark <id> shared <facebook_url>` — it will not be offered (§4).
 
+## 1b. The other groups (`source_groups` in `data/facebook.json`)
+Do this after §1, for each entry of `source_groups`, in the same browser. Only the authors in that
+entry's `authors` count (for "המקומיקס": Idan alone, not Gal).
+1. Open the entry's `feed_url`. Run `tools/fb/grab.js` again (it only adds what it hasn't seen), then up to
+   15 times scroll 5 ticks and run `window.__grab()`, as in §1.3. Stop early once the list has a post of
+   this group whose numeric id is `<= ` the entry's `after_id`. If `after_id` is empty (first run), stop after
+   15 scrolls or once the posts on screen are from before the entry's `start_date`.
+2. Candidates = posts in this group (their address has `/groups/<key>/`, or they first appeared on this
+   feed) whose `author` is one of the entry's `authors` (or an alias of that author in `authors`), whose id
+   is greater than the entry's `after_id` (when it has one), which aren't in `facebook_seen.json`, and whose
+   `site` list is empty.
+3. Remember the largest post id you saw on this feed; it becomes this group's new `after_id` (§3).
+4. Handle each candidate as in §2, with the group's own address (`https://www.facebook.com/groups/<key>/posts/<id>/`)
+   and `"group": "<key>"` in the JSON. The group is about comics, so most posts will be comics news or
+   reviews, but still skip what isn't pop-culture writing of Idan's own, as in §2.2.
+   `add_post.py` skips by itself a post whose opening is already on the site from another group (the same
+   text posted in both groups comes to the site once).
+
 ## 2. Each candidate
-1. Open `https://www.facebook.com/groups/ulammale/posts/<id>/` and run `tools/fb/extract_post.js`.
+1. Open `https://www.facebook.com/groups/ulammale/posts/<id>/` (for a §1b group: `/groups/<key>/posts/<id>/`)
+   and run `tools/fb/extract_post.js`.
    It returns `{author, text, images, more_images_hidden}` for the post itself.
 2. Decide whether it belongs on the site. Keep the author's own writing about movies, TV, comics,
    games or pop culture (reviews, news, opinion pieces, lists, recommendations, trailers with real
@@ -57,15 +77,17 @@ change anything else there.**
     "text": "<the post text exactly as returned, line breaks kept>",
     "images": ["/tmp/fbimg/<id>-1.jpg", "..."], "categories": ["..."]}
    ```
+   For a post from a §1b group, `fb_url` is that group's post address and add `"group": "<key>"`.
    The first line of the text becomes the title. Only if that first line is longer than 90
    characters, also add `"title"`: a short title (≤ 80 characters) taken from the post's own words.
    Do not rewrite, translate, summarise or add to the author's text.
 6. `python3 tools/add_post.py /tmp/fbpost-<id>.json` — prints the new URL or `SKIP <reason>`.
 
 ## 3. Publish
-1. Set `after_id` in `data/facebook.json` to the largest id from step 1.5 (only if it is larger).
+1. Set `after_id` in `data/facebook.json` to the largest id from step 1.5 (only if it is larger), and for each
+   §1b group run `python3 tools/add_post.py --set-after <key> <the largest id from §1b.3>`.
 2. `python3 build.py` to make sure the site still builds (it should print "Built …").
-3. `git add -A && git commit -m "Add <n> posts from the Facebook group"` (include the
+3. `git add -A && git commit -m "Add <n> posts from the Facebook groups"` (include the
    attribution lines the session asks for), then `git push`. GitHub rebuilds the site automatically.
    Readers' comments are also committed to `main` by the comments service, so if the push is
    rejected because the remote has new commits, run `git pull --rebase` and push again.

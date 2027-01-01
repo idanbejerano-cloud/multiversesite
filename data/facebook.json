@@ -123,5 +123,21 @@
    "note": "4.8 אלף; רק לכתבות על קומיקס, כולל סרטים וסדרות לפי קומיקס – פוסט שלא קשור לקומיקס נמחק; לסמן ספוילרים",
    "only_comics": true
   }
+ ],
+ "source_groups": [
+  {
+   "key": "ComicFansIsrael",
+   "name": "המקומיקס",
+   "group_url": "https://www.facebook.com/groups/ComicFansIsrael",
+   "feed_url": "https://www.facebook.com/groups/ComicFansIsrael/?sorting_setting=CHRONOLOGICAL",
+   "authors": [
+    "Idan Bejerano"
+   ],
+   "start_date": "2027-01-02",
+   "after_id": null,
+   "categories": [
+    "קומיקס"
+   ]
+  }
  ]
 }
